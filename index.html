@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onigiri Trail</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#4a9b63">
+<style>
+:root{--bg:#f6f3e8;--card:#fff;--ink:#23332a;--soft:#66756b;--line:#dcd6c2;--g:#4a9b63;--gd:#32734a;--p:#d4546f;--pd:#a93b53;--gold:#e6a325;--okbg:#dcf2e0;--nobg:#fbe1e6}
+@media (prefers-color-scheme:dark){:root{--bg:#121a16;--card:#1d2822;--ink:#edf2eb;--soft:#9aab9f;--line:#35453b;--g:#5cb678;--gd:#2f6b44;--p:#e8798f;--pd:#8f3a4d;--okbg:#1e3a28;--nobg:#42232b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:14px 16px 190px}h1{font-size:1.4rem;margin:8px 0}p{margin:6px 0;color:var(--soft)}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px;cursor:pointer}
+button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}button:focus-visible{outline:3px solid var(--gold)}button:disabled{cursor:default}
+.wide{width:100%;margin:6px 0}.go{background:var(--g);border-color:var(--gd);color:#fff}.x{border:0;background:none;padding:4px 8px;color:var(--soft)}
+.stats{display:flex;justify-content:space-between;font-weight:700}.row{display:flex;gap:10px;align-items:center}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .35s}
+.banner{background:var(--g);color:#fff;border-radius:18px;padding:12px 16px;margin:18px 0 8px}.banner small{display:block;opacity:.9}
+.node{display:block;width:76px;height:70px;border-radius:50%;margin:12px auto;font-size:1.7rem;position:relative}
+.node.done{background:var(--gold);border-color:#a8740f}.node:disabled{opacity:.45}.node.now{background:var(--g);border-color:var(--gd);animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+.big{font-size:2.6rem;text-align:center;margin:14px 0}.med{font-size:1.5rem;text-align:center;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{min-height:64px}
+.ok{background:var(--okbg);border-color:var(--g)}.no{background:var(--nobg);border-color:var(--p);animation:shake .3s}.sel{border-color:var(--gold)}
+@keyframes shake{25%{translate:-7px}75%{translate:7px}}
+.speak{display:block;margin:12px auto;width:96px;height:88px;font-size:2.2rem;background:var(--g);border-color:var(--gd)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;border-bottom:2px solid var(--line);padding:6px 0;margin:8px 0 14px}
+.sheet{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 18px}.sheet div{max-width:408px;margin:auto}.sheet p{color:var(--ink)}
+.mascot{display:block;margin:6px auto}
+.conf{position:fixed;top:-12px;width:9px;height:14px;animation:fall 1.8s linear forwards;pointer-events:none}@keyframes fall{to{translate:0 105vh;rotate:600deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input,textarea{font:inherit;width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+main{padding-top:calc(14px + env(safe-area-inset-top))}
+</style></head><body><main id="app"></main>
+<script src="audio.js"></script>
+<script>
+const D=[{"name": "Glue Grove", "icon": "🌿", "tip": "Tiny words that hold sentences together. The mycelium of Japanese.", "words": [["は", "わ", "topic marker (as for...)", "71"], ["の", "の", "possessive ('s / of)", "77"], ["が", "が", "subject marker", "57"], ["に", "に", "to / at (target)", "57"], ["で", "で", "at / by means of", "26"], ["を", "お", "object marker", "27"], ["と", "と", "and / with / when", "24"], ["も", "も", "also / too", "22"], ["から", "から", "from / because", "11"], ["まで", "まで", "until / up to", "5"], ["だけ", "だけ", "only", "5"], ["ね", "ね", "right? (seeking agreement)", "13"], ["です", "です", "is (polite)", "30"], ["だ", "だ", "is (casual)", "16"], ["んだ", "んだ", "the thing is... (explaining)", "21"], ["でも", "でも", "but", "17"], ["ので", "ので", "since / so", "3"]], "sent": [["これ は ねこ です", "This is a cat"], ["わたし も いきます", "I'm going too"], ["あめ だ けど でも たのしい", "It's rain, but it's fun"], ["えき から うち まで あるく", "I walk from the station to home"]]}, {"name": "Gasp Meadow", "icon": "😳", "tip": "Anime runs on reactions. Catch these and the blur gets landmarks.", "words": [["あっ", "あっ", "ah! (noticing)", "13"], ["はぁ", "はあ", "huh? / *sigh*", "9"], ["ああ", "ああ", "ah / oh", "10"], ["はい", "はい", "yes", "9"], ["いえ", "いえ", "no, not at all", "2"], ["うわ", "うわ", "yikes!", "3"], ["はっ", "はっ", "oh! (sudden realizing)", "3"], ["へえ", "へえ", "oh really?", "2"], ["どうぞ", "どうぞ", "go ahead / here you are", "2"], ["やっぱり", "やっぱり", "I knew it / after all", "3"], ["もしかして", "もしかして", "could it be...?", "4"], ["なんて", "なんて", "such a thing as...", "11"], ["そんな", "そんな", "that kind of / no way", "7"], ["こんな", "こんな", "this kind of", "3"]], "sent": [["あっ もしかして せんせい", "Ah, could you be the teacher?"], ["はい どうぞ", "Yes, go ahead"], ["うわ そんな", "Yikes, no way!"], ["やっぱり あめ だ", "I knew it, it's rain"]]}, {"name": "People Pines", "icon": "🧑‍🤝‍🧑", "tip": "Who is talking about whom.", "words": [["お母さん", "おかあさん", "mom", "17"], ["私", "わたし", "I / me", "13"], ["僕", "ぼく", "I / me (often boys)", "4"], ["さん", "さん", "Mr. / Ms.", "21"], ["人", "ひと", "person", "3"], ["女の子", "おんなのこ", "girl", "3"], ["みんな", "みんな", "everyone", "1"], ["誰も", "だれも", "nobody", "1"], ["あいつ", "あいつ", "that guy (blunt)", "1"], ["神様", "かみさま", "god", "1"]], "sent": [["おかあさん は やさしい ひと です", "Mom is a kind person"], ["あの おんなのこ は だれ", "Who is that girl?"], ["みんな おはよう", "Morning, everyone"], ["ぼく は がくせい です", "I'm a student"]]}, {"name": "Zodiac Thicket", "icon": "🐈", "tip": "The animal legend. A tiny story arc you can actually listen for.", "words": [["十二支", "じゅうにし", "the 12 zodiac animals", "7"], ["猫", "ねこ", "cat", "14"], ["鼠", "ねずみ", "rat / mouse", "2"], ["牛", "うし", "ox / cow", "2"], ["虎", "とら", "tiger", "1"], ["犬", "いぬ", "dog", "1"], ["動物", "どうぶつ", "animal", "1"], ["宴", "うたげ", "banquet", "4"], ["招待", "しょうたい", "invitation", "1"], ["約束", "やくそく", "promise", "4"], ["昔話", "むかしばなし", "old folk tale", "1"], ["だます", "だます", "to trick", "1"]], "sent": [["ねこ は うたげ に いかなかった", "The cat didn't go to the banquet"], ["ねずみ が ねこ を だました", "The rat tricked the cat"], ["いぬ と やくそく した", "I made a promise with the dog"], ["とら は おおきい どうぶつ です", "The tiger is a big animal"]]}, {"name": "Homestead Hollow", "icon": "⛺", "tip": "Places and time: the roots under each scene.", "words": [["おうち", "おうち", "home", "1"], ["住む", "すむ", "to live (somewhere)", "1"], ["近所", "きんじょ", "neighbourhood", "1"], ["留守番", "るすばん", "minding the house", "1"], ["今", "いま", "now", "2"], ["今日", "きょう", "today", "6"], ["明日", "あした", "tomorrow", "1"], ["朝", "あさ", "morning", "4"], ["時間", "じかん", "time", "2"], ["ところ", "ところ", "place", "2"]], "sent": [["きょう は あつい", "Today is hot"], ["あした の あさ じかん が ある", "Do you have time tomorrow morning?"], ["きんじょ に すんで います", "I live in the neighbourhood"], ["いま るすばん を して います", "Right now I'm minding the house"]]}, {"name": "Verb & Feeling Falls", "icon": "💧", "tip": "The moving water: what people do and feel.", "words": [["見る", "みる", "to see / look", "5"], ["聞く", "きく", "to hear / ask", "4"], ["言う", "いう", "to say", "12"], ["来る", "くる", "to come", "7"], ["出る", "でる", "to go out", "4"], ["待つ", "まつ", "to wait", "3"], ["なる", "なる", "to become", "13"], ["ある", "ある", "there is (things)", "6"], ["いる", "いる", "there is (living things)", "3"], ["かわいい", "かわいい", "cute", "2"], ["寂しい", "さびしい", "lonely", "1"], ["暑い", "あつい", "hot (weather)", "2"], ["珍しい", "めずらしい", "unusual / rare", "2"], ["泣く", "なく", "to cry", "2"], ["忘れる", "わすれる", "to forget", "1"]], "sent": [["ここ で まって いて ね", "Wait here, okay?"], ["おかあさん が そう いった", "Mom said so"], ["ひとり は さびしい", "Being alone is lonely"], ["かぎ を わすれた", "I forgot the key"]]}];
+const ALL=D.flatMap((g,i)=>g.words.map((w,j)=>({k:w[0],r:w[1],m:w[2],n:+w[3],g:i,a:A[`w${i}_${j}`]})));
+const DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+let st={c:{},days:[],xp:0,done:{},sfx:true};try{Object.assign(st,JSON.parse(localStorage.getItem("onigiri")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("onigiri",JSON.stringify(st))}catch(e){}};
+const app=document.getElementById("app");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(t,f,c){const b=el("button",c,t);b.onclick=f;return b}
+const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
+const player=new Audio();
+function play(src,rate){player.src=src;player.defaultPlaybackRate=player.playbackRate=rate||1;const p=player.play();if(p)p.catch(()=>{})}
+let ac;function ding(good){if(!st.sfx)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();(good?[660,990]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+// original mascot: a rice ball called Mochi-Musubi
+function mascot(mood){const d=el("div","mascot"),mouth={happy:"M38 66q12 14 24 0",sad:"M40 72q10-9 20 0",calm:"M42 67q8 6 16 0"}[mood];
+d.innerHTML=`<svg class="mascot" width="92" height="92" viewBox="0 0 100 100" role="img" aria-label="rice ball buddy"><path d="M50 8C62 8 96 66 92 80S72 94 50 94 12 94 8 80 38 8 50 8Z" fill="#fffdf6" stroke="#23332a" stroke-width="3"/><path d="M33 94V76h34v18" fill="#2f5b41"/><circle cx="39" cy="52" r="4.5" fill="#23332a"/><circle cx="61" cy="52" r="4.5" fill="#23332a"/><circle cx="29" cy="62" r="5" fill="#f2a5b4"/><circle cx="71" cy="62" r="5" fill="#f2a5b4"/><path d="${mouth}" fill="none" stroke="#23332a" stroke-width="3" stroke-linecap="round"/></svg>`;return d}
+function confetti(){for(let i=0;i<50;i++){const c=el("i","conf");c.style.left=Math.random()*100+"vw";c.style.background=["#4a9b63","#d4546f","#e6a325","#6aa9d8"][i%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function streak(){let d=st.days.includes(DAY)?DAY:DAY-1,n=0;while(st.days.includes(d)){n++;d--}return n}
+function grade(w,ok){const c=st.c[w.k]||{b:0};c.b=ok?Math.min(c.b+1,5):Math.max(c.b-1,0);c.due=DAY+(ok?[0,0,1,3,7,16][c.b]:0);st.c[w.k]=c;save()}
+// ---------- path
+function lessons(g){const ws=ALL.filter(w=>w.g===g),out=[],n=Math.ceil(ws.length/5);for(let i=0;i<n;i++)out.push({id:g+"-"+i,g,words:ws.filter((w,j)=>j%n===i),icon:D[g].icon});out.push({id:g+"-boss",g,boss:true,icon:"👑"});return out}
+const PATH=D.flatMap((g,i)=>lessons(i));
+function home(){const s=el("div","stats");s.append(el("span",null,"🔥 "+streak()),el("span",null,"⭐ "+st.xp+" XP"),el("span",null,"🍙 "+Object.keys(st.done).length+"/"+PATH.length));
+const out=[s,mascot("happy"),el("p",null,"Quest: Fruits Basket Ep 1. One stone at a time.")];
+const due=ALL.filter(w=>st.c[w.k]&&st.c[w.k].due<=DAY);
+out.push(menu());
+if(due.length)out.push(btn("💧 Water old words ("+due.length+")",()=>lesson({review:shuf(due).slice(0,8)}),"wide"));
+const cur=PATH.findIndex(l=>!st.done[l.id]);let g=-1,now;
+PATH.forEach((l,i)=>{if(l.g!==g){g=l.g;const b=el("div","banner",D[g].icon+" "+D[g].name);b.append(el("small",null,D[g].tip));out.push(b);
+if(!lessons(g).every(x=>st.done[x.id])&&PATH.findIndex(x=>x.g===g)>=cur){const k=g;out.push(btn("I know this grove: test out",()=>lesson({test:k}),"wide x"))}}
+const b=btn(st.done[l.id]?"⭐":l.icon,()=>lesson(l),"node"+(st.done[l.id]?" done":i===cur?" now":""));b.disabled=i>cur&&cur>=0&&!st.done[l.id];b.style.translate=[0,60,85,60,0,-60,-85,-60][i%8]+"px 0";b.setAttribute("aria-label",D[l.g].name+(l.boss?" boss":" lesson"));if(i===cur)now=b;out.push(b)});
+show(...out);if(now&&cur>0&&now.scrollIntoView)now.scrollIntoView({block:"center"})}
+// ---------- exercises
+function lesson(l){let q=[];const pool=w=>shuf(ALL.filter(x=>x.m!==w.m&&x.g===w.g)).slice(0,3);
+const pick=w=>({t:"pick",w}),hear=w=>({t:"hear",w}),match=ws=>({t:"match",ws}),meet=w=>({t:"meet",w});
+const sent=(g,i)=>({t:"build",g,i});
+if(l.review)q=[...l.review.map((w,i)=>i%2?hear(w):pick(w))];
+else if(l.test!=null)q=shuf(ALL.filter(w=>w.g===l.test)).slice(0,8).map((w,i)=>i%2?hear(w):pick(w));
+else if(l.boss)q=shuf([0,1,2,3]).map(i=>sent(l.g,i));
+else{const ws=l.words;ws.slice(0,3).forEach(w=>q.push(meet(w)));q.push(...shuf(ws.slice(0,3)).map(pick));ws.slice(3).forEach(w=>q.push(meet(w),pick(w)));q.push(match(shuf(ws).slice(0,4)),...shuf(ws).map(hear),sent(l.g,Math.random()*4|0))}
+const total=q.length;let done=0,hearts=5,combo=0,best=0,miss=0;
+function head(){const r=el("div","row"),bar=el("div","bar"),f=el("i");f.style.width=done/total*100+"%";bar.append(f);r.append(btn("✕",home,"x"),bar,el("b",null,"❤️"+hearts));return[r,el("p",null,combo>1?"🔥 "+combo+" in a row!":" ")]}
+function result(ok,text,item){ding(ok);if(ok){done++;combo++;best=Math.max(best,combo)}else{combo=0;miss++;hearts=Math.max(0,hearts-1);q.splice(Math.min(3,q.length),0,item)}
+const s=el("div","sheet "+(ok?"ok":"no")),d=el("div");d.append(el("h1",null,ok?shuf(["Nice!","Yum!","Got it!","Look at you!"])[0]:"So close"),el("p",null,text),btn("Continue",()=>{s.remove();next()},"wide go"));s.append(d);app.appendChild(s)}
+function next(){if(!q.length)return finish();const it=q.shift(),w=it.w,out=head();
+if(it.t==="meet"){out.push(el("h1",null,"New word"),el("div","big",w.k),el("p",null,(w.r!==w.k?w.r+" · ":"")+"heard "+w.n+"× in the episode"),el("div","med",w.m),btn("🔊",()=>play(w.a),"speak"),btn("Got it",()=>{done++;next()},"wide go"));show(...out);return play(w.a)}
+if(it.t==="pick"||it.t==="hear"){const listening=it.t==="hear",g=el("div","grid");
+if(listening)out.push(el("h1",null,"What did you hear?"),btn("🔊",()=>play(w.a),"speak"),btn("🐢 slower",()=>play(w.a,.7),"wide x"));
+else out.push(el("h1",null,"What does this mean?"),el("div","big",w.k),btn("🔊",()=>play(w.a),"speak"));
+shuf([w,...pool(w)]).forEach(o=>{const b=btn(o.m,()=>{[...g.children].forEach(x=>{x.disabled=true;if(x.textContent===w.m)x.classList.add("ok")});const ok=o===w;if(!ok)b.classList.add("no");grade(w,ok);result(ok,w.k+" ("+w.r+") = "+w.m,it)});g.append(b)});
+out.push(g);show(...out);if(listening)play(w.a);return}
+if(it.t==="match"){const g=el("div","grid");let sel=null,left=it.ws.length;out.push(el("h1",null,"Match the pairs"));
+const L=shuf(it.ws),R=shuf(it.ws);L.forEach((a,i)=>{[[a,true],[R[i],false]].forEach(([x,jp])=>{const b=btn(jp?x.k:x.m,()=>{if(jp)play(x.a);if(!sel||sel.jp===jp){if(sel)sel.b.classList.remove("sel");sel={x,b,jp};b.classList.add("sel");return}
+const p=sel;sel=null;p.b.classList.remove("sel");if(p.x===x){[p.b,b].forEach(z=>{z.disabled=true;z.classList.add("ok")});ding(true);if(!--left)result(true,"All paired up.",it)}else{[p.b,b].forEach(z=>{z.classList.add("no");setTimeout(()=>z.classList.remove("no"),400)});ding(false);combo=0}});g.append(b)})});
+out.push(g);return show(...out)}
+const[jp,en]=D[it.g].sent[it.i],src=A[`s${it.g}_${it.i}`],want=jp.split(" "),got=[],tray=el("div","tray"),bank=el("div","tray");
+const extra=shuf([...new Set(D[it.g].sent.flatMap(s=>s[0].split(" ")))].filter(t=>!want.includes(t))).slice(0,2);
+const check=btn("Check",()=>{const ok=got.map(x=>x.t).join(" ")===jp;check.disabled=true;[...tray.children,...bank.children].forEach(b=>b.disabled=true);result(ok,want.join(" ")+" = "+en,it)},"wide go");check.disabled=true;
+shuf([...want,...extra]).forEach(t=>{const b=btn(t,()=>{const item={t};got.push(item);b.disabled=true;const c=btn(t,()=>{got.splice(got.indexOf(item),1);c.remove();b.disabled=false;check.disabled=!got.length});tray.append(c);check.disabled=false});bank.append(b)});
+out.push(el("h1",null,"Build what you hear"),btn("🔊",()=>play(src),"speak"));const sp=el("div","grid");sp.append(btn("🐢 slow",()=>play(src,.7)),btn("🐇 fast",()=>play(src,1.3)));out.push(sp,tray,bank,check);show(...out);play(src)}
+function finish(){const acc=Math.round(total/(total+miss)*100),xp=10+hearts*2+(best>=5?5:0);st.xp+=xp;if(!st.days.includes(DAY))st.days.push(DAY);
+if(l.id)st.done[l.id]=1;let msg=l.boss?"Boss down! The grove bows to you.":"Lesson complete!",happy=true;
+if(l.test!=null){if(miss<=1){lessons(l.test).forEach(x=>st.done[x.id]=1);msg="Tested out! Grove cleared."}else{msg="Not quite yet. Walk this grove, it's a nice one.";happy=false}}
+save();const got=FR.slice(Math.min(13,Math.floor((st.xp-xp)/40)),friends());if(happy)confetti();show(mascot(happy?"happy":"calm"),el("div","med",msg),el("div","big","+"+xp+" XP"),el("p",null,acc+"% accuracy · best combo "+best+" · 🔥 "+streak()+" day streak"),...got.map(f=>el("div","med",f[0]+" New friend: "+f[2]+"!")),btn("Continue",home,"wide go"))}
+next()}
+// ---------- grammar vines: original examples. [japanese, english]
+const GR=[
+["masu","ます","Polite verb ending. It's the verb wearing a tidy cardigan.","たべる becomes たべます",[["たべます","I eat (polite)"],["いきます","I go (polite)"],["みます","I watch (polite)"],["ねます","I sleep (polite)"]]],
+["nai","ない","The 'not' tail. Stick it on and the verb does a full Gandalf: you shall not.","たべる becomes たべない",[["たべない","I don't eat"],["いかない","I don't go"],["みない","I don't watch"],["わからない","I don't understand"]]],
+["ta","た","Past tense. A footprint in the snow: it already happened.","たべる becomes たべた",[["たべた","I ate"],["いった","I went"],["みた","I watched"],["ねた","I slept"]]],
+["teiru","ている","Happening right now, like a river mid-flow. Fast speech often says てる.","たべている ≈ たべてる",[["たべてる","I'm eating"],["まってる","I'm waiting"],["みてる","I'm watching"],["ないてる","I'm crying"]]],
+["chau","ちゃう","てしまう squished by fast talkers. 'Oops' or 'completely done'.","たべてしまう becomes たべちゃう",[["たべちゃった","I ate it all (oops)"],["わすれちゃった","I totally forgot"],["ねちゃった","I dozed off"],["いっちゃった","They've gone (aw)"]]],
+["nda","んだ","The explaining tail: 'the thing is...'. Every dramatic anime confession has one.","いくんだ = the thing is, I'm going",[["いくんだ","The thing is, I'm going"],["ねこなんだ","The thing is, it's a cat"],["すきなんだ","The thing is, I like it"],["さびしいんだ","The thing is, I'm lonely"]]]];
+const FR=[["🐀","ねずみ","Rat"],["🐂","うし","Ox"],["🐅","とら","Tiger"],["🐇","うさぎ","Rabbit"],["🐉","たつ","Dragon"],["🐍","へび","Snake"],["🐎","うま","Horse"],["🐑","ひつじ","Sheep"],["🐒","さる","Monkey"],["🐓","とり","Rooster"],["🐕","いぬ","Dog"],["🐗","いのしし","Boar"],["🐈","ねこ","Cat (secret 13th friend)"]];
+const friends=()=>Math.min(13,Math.floor(st.xp/40));
+function award(xp){const before=friends();st.xp+=xp;if(!st.days.includes(DAY))st.days.push(DAY);save();return FR.slice(before,friends())}
+function end(title,xp,note){const got=award(xp);confetti();show(mascot("happy"),el("div","med",title),el("div","big","+"+xp+" XP"),el("p",null,note||""),...got.map(f=>el("div","med",f[0]+" New friend: "+f[2]+"!")),btn("Continue",home,"wide go"))}
+const hdr=(t,back)=>[btn("← Back",back||home,"x"),el("h1",null,t)];
+function menu(){const g=el("div","grid");g.append(btn("🎮 Games",games),btn("🌿 Grammar",grammar),btn("🐾 Friends "+friends()+"/13",zoo),btn("⚙️ Settings",settings));return g}
+function grammar(){show(...hdr("Grammar vines"),el("p",null,"Little endings that fast talkers lean on."),...GR.map(v=>btn((st.done["g-"+v[0]]?"⭐ ":"🌿 ")+"～"+v[1],()=>vine(v),"wide")))}
+function vine(v){const[id,name,tip,rule,ex]=v;show(...hdr("～"+name,grammar),el("p",null,tip),el("div","med",rule),...ex.map((e,i)=>btn("🔊 "+e[0]+" = "+e[1],()=>play(A[id+i]),"wide")),btn("Quiz me",()=>{let q=shuf([0,1,2,3,0,1,2,3]).map((i,n)=>({i,hear:n>3})),miss=0;
+(function ask(){if(!q.length){st.done["g-"+id]=1;return end("Vine climbed!",15,miss+" slips")}const it=q.shift(),e=ex[it.i],g=el("div"),after=el("div");
+show(...hdr(it.hear?"What did you hear?":"What does it mean?",grammar),it.hear?el("div","med","👂"):el("div","big",e[0]),btn("🔊",()=>play(A[id+it.i]),"speak"),g,after);
+shuf(ex).forEach(o=>{const b=btn(o[1],()=>{const ok=o===e;ding(ok);[...g.children].forEach(x=>{x.disabled=true;if(x.textContent===e[1])x.classList.add("ok")});if(!ok){b.classList.add("no");miss++;q.push(it)}after.append(el("p",null,e[0]+" = "+e[1]),btn("Continue",ask,"wide go"))},"wide");g.append(b)});if(it.hear)play(A[id+it.i])})()},"wide go"))}
+// ---------- games
+const known=()=>{const k=ALL.filter(w=>st.c[w.k]);return k.length>=8?k:ALL.filter(w=>w.g===0)};
+function games(){show(...hdr("Game grove"),el("p",null,"Uses words you've met. Under 8 met? You get Glue Grove."),btn("⚡ Onigiri Rush: 45 seconds",rush,"wide"),btn("🃏 Memory Flip",flip,"wide"),btn("🎣 Word Catch: listen and net the words",net,"wide"))}
+let timer;
+function rush(){let score=0,left=45;const clock=el("b"),box=el("div");clearInterval(timer);
+show(...hdr("Onigiri Rush",()=>{clearInterval(timer);games()}),clock,box);const tick=()=>clock.textContent="⏱ "+left+"s · 🍙 "+score;tick();
+timer=setInterval(()=>{if(!box.isConnected)return clearInterval(timer);left--;tick();if(left<=0){clearInterval(timer);end("Time!",Math.min(30,score*2),score+" onigiri. Beat it next time.")}},1000);
+(function ask(){const w=shuf(known())[0],g=el("div","grid");box.replaceChildren(el("div","big",w.k),g);
+shuf([w,...shuf(ALL.filter(x=>x.m!==w.m&&x.g===w.g)).slice(0,3)]).forEach(o=>g.append(btn(o.m,()=>{const ok=o===w;ding(ok);if(ok){score++;tick();ask()}else{left=Math.max(1,left-3);tick();ask()}})))})()}
+function flip(){const ws=shuf(known()).slice(0,6),g=el("div","grid");let open=[],left=6,moves=0,busy=false;
+shuf(ws.flatMap(w=>[{w,t:w.k,jp:1},{w,t:w.m}])).forEach(c=>{const b=btn("🍙",()=>{if(busy||open.some(o=>o.b===b))return;b.textContent=c.t;if(c.jp)play(c.w.a);open.push({b,c});if(open.length<2)return;moves++;const[x,y]=open;
+if(x.c.w===y.c.w&&x.c.jp!==y.c.jp){[x.b,y.b].forEach(z=>{z.disabled=true;z.classList.add("ok")});ding(true);open=[];if(!--left)setTimeout(()=>end("All flipped!",15,moves+" moves"),600)}
+else{busy=true;setTimeout(()=>{[x.b,y.b].forEach(z=>z.textContent="🍙");open=[];busy=false},1100)}});g.append(b)});show(...hdr("Memory Flip",games),g)}
+function net(){const all=D.flatMap((g,i)=>g.sent.map((s,j)=>({t:s[0].split(" "),en:s[1],a:A[`s${i}_${j}`]})));const list=shuf(all).slice(0,5),tokens=[...new Set(all.flatMap(s=>s.t))];let n=0,score=0;
+(function ask(){if(n>=list.length)return end("Nets hauled in!",5+score*4,score+"/5 clean catches");const s=list[n++],want=[...new Set(s.t)],sel=new Set,g=el("div","grid"),after=el("div");
+shuf([...want,...shuf(tokens.filter(t=>!want.includes(t))).slice(0,6-Math.min(want.length,4))]).forEach(t=>{const b=btn(t,()=>{sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle("sel")});b.dataset.t=t;g.append(b)});
+const check=btn("Haul in the net",()=>{const ok=sel.size===want.length&&want.every(t=>sel.has(t));if(ok)score++;ding(ok);check.disabled=true;[...g.children].forEach(b=>{b.disabled=true;if(want.includes(b.dataset.t))b.classList.add("ok");else if(sel.has(b.dataset.t))b.classList.add("no")});after.append(el("p",null,s.t.join(" ")+" = "+s.en),btn("Continue",ask,"wide go"))},"wide go");
+show(...hdr("Tap every word you hear",games),btn("🔊",()=>play(s.a),"speak"),btn("🐢 slower",()=>play(s.a,.7),"wide x"),g,check,after);play(s.a)})()}
+// ---------- friends, settings
+function zoo(){const n=friends();show(...hdr("Zodiac friends"),el("p",null,"One friend every 40 XP. Tap to hear their name."),...FR.map((f,i)=>i<n?btn(f[0]+" "+f[1]+" · "+f[2],()=>play(A["f"+i]),"wide"):btn("❔ "+((i+1)*40-st.xp)+" XP to go",()=>{},"wide x")))}
+function remind(time){const[h,m]=time.split(":"),d=new Date(),p=x=>String(x).padStart(2,"0"),day=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Onigiri Trail//EN","BEGIN:VEVENT","UID:onigiri-daily@trail","DTSTAMP:"+day+"T000000Z","DTSTART:"+day+"T"+h+m+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:🍙 Onigiri Trail","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:One small step on the trail","TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a=el("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="onigiri-reminder.ics";document.body.appendChild(a);a.click();a.remove()}
+function settings(){const t=el("input");t.type="time";t.value="19:00";const box=el("textarea");box.rows=4;box.placeholder="Backup code goes here";const msg=el("p");
+show(...hdr("Settings"),el("h1",null,"Daily reminder"),t,btn("📅 Add to my calendar",()=>{if(t.value)remind(t.value)},"wide"),
+el("h1",null,"Your progress"),el("p",null,"Saved automatically on this phone. Make a backup now and then."),box,
+btn("Make backup code",()=>{box.value=btoa(unescape(encodeURIComponent(JSON.stringify(st))));box.select();if(navigator.clipboard)navigator.clipboard.writeText(box.value).then(()=>msg.textContent="Copied. Paste it into a note.",()=>{})},"wide"),
+btn("Restore from code",()=>{try{const x=JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));if(!x.c||!x.days||!x.done)throw 0;st=x;save();home()}catch(e){msg.textContent="That code didn't work."}},"wide"),msg,
+btn("Ding effects: "+(st.sfx?"on":"off"),()=>{st.sfx=!st.sfx;save();settings()},"wide x"),btn("🔊 Test sound",()=>play(A.f12),"wide"))}
+
+home();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
